@@ -11,3 +11,11 @@ public class BlazepayApplication {
 	}
 
 }
+
+
+
+///TODO
+/// Add custome validation for BusinessType in mearchant request dto so no invaild data can be passed
+/// REFACTOR ERRORCODE LOGIC
+
+

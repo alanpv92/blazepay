@@ -2,6 +2,8 @@ spring:
   application:
     name: blazepay
 
+
+
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
@@ -15,3 +17,9 @@ spring:
       ddl-auto: create-drop
       format_sql: true
     show-sql: true
+
+
+security:
+  password:
+    bcrypt:
+      rounds: 12
