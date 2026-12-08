@@ -33,6 +33,9 @@ public class ApiKeyEntity {
     private String keySecretHash;
 
     @Column(nullable = false)
+    private String previousKeySecretHash;
+
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private Environment environment;
 

@@ -1,0 +1,25 @@
+package com.learn.blazepay.common.utils;
+
+
+import org.springframework.stereotype.Component;
+
+import java.util.HashMap;
+import java.util.Map;
+
+//TODO MOVE TO DB
+@Component
+public class ErrorCodeMapperUtil {
+
+    private final Map<String, String> errorCodeMapper = Map.of(
+            "MER_DUP", "Merchant with this email is already present",
+            "MER_NOT_FOUND", "Merchant not found",
+            "MER_INVAILD_REQUEST","invaild arguments"
+    );
+
+    public String getErrorMessage(String errorCode) {
+        return errorCodeMapper.getOrDefault(
+                errorCode,
+                "Unknown error occurred"
+        );
+    }
+}
