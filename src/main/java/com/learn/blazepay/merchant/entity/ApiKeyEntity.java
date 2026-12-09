@@ -32,7 +32,6 @@ public class ApiKeyEntity {
     @Column(nullable = false)
     private String keySecretHash;
 
-    @Column(nullable = false)
     private String previousKeySecretHash;
 
     @Column(nullable = false)

@@ -2,6 +2,7 @@ package com.learn.blazepay.common.advice;
 
 import com.learn.blazepay.common.dto.ApiResponseDto;
 import com.learn.blazepay.common.exceptions.DuplicateResourceException;
+import com.learn.blazepay.common.exceptions.ResourceNotFoundException;
 import com.learn.blazepay.common.utils.ErrorCodeMapperUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,6 +23,15 @@ public class GlobalErrorHandlerAdvice {
 
     @ExceptionHandler(DuplicateResourceException.class)
     public ResponseEntity<ApiResponseDto> handleDuplicateResourceException(DuplicateResourceException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponseDto.error(
+                ex.getMessage(),
+                ex.getErrorCode()
+        ));
+    }
+
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiResponseDto> handleDuplicateResourceException(ResourceNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponseDto.error(
                 ex.getMessage(),
                 ex.getErrorCode()
