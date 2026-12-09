@@ -13,7 +13,8 @@ public class ErrorCodeMapperUtil {
     private final Map<String, String> errorCodeMapper = Map.of(
             "MER_DUP", "Merchant with this email is already present",
             "MER_NOT_FOUND", "Merchant not found",
-            "MER_INVAILD_REQUEST","invaild arguments"
+            "MER_INVAILD_REQUEST","invalid arguments",
+            "API_KEY_NOT_FOUND","Api Key not found"
     );
 
     public String getErrorMessage(String errorCode) {

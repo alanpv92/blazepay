@@ -35,6 +35,7 @@ public class MerchantMapperUtil {
         merchantResponseDto.setBusinessType(merchantEntity.getBusinessType());
         merchantResponseDto.setEmail(merchantEntity.getEmail());
         merchantResponseDto.setName(merchantEntity.getName());
+        merchantResponseDto.setMerchantStatus(merchantEntity.getMerchantStatus());
         return merchantResponseDto;
     }
 }
