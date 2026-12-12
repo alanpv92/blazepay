@@ -1,7 +1,8 @@
 package com.learn.blazepay.payment.entity;
 
 
-import com.learn.blazepay.common.entity.MoneyEntity;
+import com.learn.blazepay.common.models.BaseEntityModel;
+import com.learn.blazepay.common.models.MoneyModel;
 import com.learn.blazepay.common.enums.OrderStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -22,17 +23,20 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "orders")
-public class OrderRecordEntity {
+public class OrderEntity  extends BaseEntityModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID orderId;
 
-   @Column(nullable = false)
+    @Column(nullable = false)
     private UUID merchantId;
 
     @Embedded
-    private MoneyEntity money;
+    private MoneyModel money;
+
+    private String receipt;
+
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

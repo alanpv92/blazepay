@@ -3,6 +3,7 @@ package com.learn.blazepay.payment.entity;
 import com.learn.blazepay.common.enums.PaymentActor;
 import com.learn.blazepay.common.enums.PaymentEvent;
 import com.learn.blazepay.common.enums.PaymentStatus;
+import com.learn.blazepay.common.models.BaseEntityModel;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,7 +19,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "payment_transition_log")
-public class PaymentTransitionLog {
+public class PaymentTransitionLog extends BaseEntityModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

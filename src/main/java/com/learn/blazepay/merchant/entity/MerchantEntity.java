@@ -2,6 +2,7 @@ package com.learn.blazepay.merchant.entity;
 
 import com.learn.blazepay.common.enums.BusinessType;
 import com.learn.blazepay.common.enums.MerchantStatus;
+import com.learn.blazepay.common.models.BaseEntityModel;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,7 +17,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "merchants")
-public class MerchantEntity {
+public class MerchantEntity extends BaseEntityModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

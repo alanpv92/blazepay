@@ -1,6 +1,7 @@
 package com.learn.blazepay.vault.entity;
 
 
+import com.learn.blazepay.common.models.BaseEntityModel;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,7 +17,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "vault_cards")
-public class VaultCardEntity {
+public class VaultCardEntity extends BaseEntityModel {
 
 
     @Id
