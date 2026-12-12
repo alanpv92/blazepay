@@ -1,6 +1,7 @@
 package com.learn.blazepay.merchant.entity;
 
-import com.learn.blazepay.common.entity.MoneyEntity;
+import com.learn.blazepay.common.models.BaseEntityModel;
+import com.learn.blazepay.common.models.MoneyModel;
 import com.learn.blazepay.common.enums.RefundStatus;
 import com.learn.blazepay.payment.entity.PaymentEntity;
 import jakarta.persistence.*;
@@ -11,7 +12,6 @@ import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.UUID;
@@ -22,7 +22,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "refunds")
-public class RefundEntity {
+public class RefundEntity  extends BaseEntityModel {
 
 
     @Id
@@ -38,7 +38,7 @@ public class RefundEntity {
 
     @Embedded
     @Column(nullable = false)
-    private MoneyEntity money;
+    private MoneyModel money;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

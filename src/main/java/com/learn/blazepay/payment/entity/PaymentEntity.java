@@ -1,7 +1,8 @@
 package com.learn.blazepay.payment.entity;
 
 
-import com.learn.blazepay.common.entity.MoneyEntity;
+import com.learn.blazepay.common.models.BaseEntityModel;
+import com.learn.blazepay.common.models.MoneyModel;
 import com.learn.blazepay.common.enums.PaymentMethods;
 import com.learn.blazepay.common.enums.PaymentStatus;
 import jakarta.persistence.*;
@@ -22,7 +23,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "payments")
-public class PaymentEntity {
+public class PaymentEntity extends BaseEntityModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -30,13 +31,13 @@ public class PaymentEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id")
-    private OrderRecordEntity order;
+    private OrderEntity order;
 
     @Column(nullable = false)
     private UUID merchantId;
 
     @Embedded
-    private MoneyEntity money;
+    private MoneyModel money;
 
     @Column(nullable = false)
     private String idempotencyKey;

@@ -1,6 +1,7 @@
 package com.learn.blazepay.operations.entity;
 
-import com.learn.blazepay.common.entity.MoneyEntity;
+import com.learn.blazepay.common.models.BaseEntityModel;
+import com.learn.blazepay.common.models.MoneyModel;
 import com.learn.blazepay.common.enums.SettlementStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -17,7 +18,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "settlements")
-public class SettlementEntity {
+public class SettlementEntity extends BaseEntityModel {
 
 
     @Id
@@ -32,35 +33,35 @@ public class SettlementEntity {
             @AttributeOverride(name = "amountInUnits",column = @Column(name = "gross_amount_units",nullable = false)),
             @AttributeOverride(name = "currency",column = @Column(name = "gross_currency",nullable = false)),
     })
-    private MoneyEntity grossAmount;
+    private MoneyModel grossAmount;
 
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "amountInUnits",column = @Column(name = "refund_amount_units",nullable = false)),
             @AttributeOverride(name = "currency",column = @Column(name = "refund_currency",nullable = false)),
     })
-    private MoneyEntity refundAmount;
+    private MoneyModel refundAmount;
 
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "amountInUnits",column = @Column(name = "gst_amount_units",nullable = false)),
             @AttributeOverride(name = "currency",column = @Column(name = "gst_currency",nullable = false)),
     })
-    private MoneyEntity gstAmount;
+    private MoneyModel gstAmount;
 
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "amountInUnits",column = @Column(name = "fee_amount_units",nullable = false)),
             @AttributeOverride(name = "currency",column = @Column(name = "fee_currency",nullable = false)),
     })
-    private MoneyEntity feeAmount;
+    private MoneyModel feeAmount;
 
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "amountInUnits",column = @Column(name = "net_amount_units",nullable = false)),
             @AttributeOverride(name = "currency",column = @Column(name = "net_currency",nullable = false)),
     })
-    private MoneyEntity netAmount;
+    private MoneyModel netAmount;
 
     @Column(nullable = false)
     private String bankReference;

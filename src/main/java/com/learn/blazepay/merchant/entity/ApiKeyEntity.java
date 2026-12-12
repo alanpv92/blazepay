@@ -1,6 +1,7 @@
 package com.learn.blazepay.merchant.entity;
 
 import com.learn.blazepay.common.enums.Environment;
+import com.learn.blazepay.common.models.BaseEntityModel;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,7 +17,8 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "api_keys")
-public class ApiKeyEntity {
+
+public class ApiKeyEntity extends BaseEntityModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

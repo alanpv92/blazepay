@@ -2,6 +2,7 @@ package com.learn.blazepay.operations.entity;
 
 
 import com.learn.blazepay.common.enums.WebhookEventStatus;
+import com.learn.blazepay.common.models.BaseEntityModel;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -20,7 +21,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "webhook_events")
-public class WebhookEventEntity {
+public class WebhookEventEntity extends BaseEntityModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

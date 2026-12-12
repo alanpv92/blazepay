@@ -1,6 +1,7 @@
 package com.learn.blazepay.merchant.entity;
 
 
+import com.learn.blazepay.common.models.BaseEntityModel;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,7 +16,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "merchants_webhook_config")
-public class MerchantWebhookConfigEntity {
+public class MerchantWebhookConfigEntity  extends BaseEntityModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
